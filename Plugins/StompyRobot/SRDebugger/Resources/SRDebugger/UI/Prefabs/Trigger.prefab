@@ -202,7 +202,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: -1229733857
-  m_SortingOrder: 12000
+  m_SortingOrder: 30000
   m_TargetDisplay: 0
 --- !u!114 &11448468
 MonoBehaviour:
@@ -220,7 +220,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 2147487743
+    m_Bits: 55
 --- !u!114 &11448466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -531,7 +531,7 @@ CanvasGroup:
   m_IgnoreParentGroups: 0
 --- !u!95 &95883243777122286
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -545,6 +545,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1

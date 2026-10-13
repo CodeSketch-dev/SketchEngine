@@ -2806,7 +2806,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 2147487743
+    m_Bits: 55
 --- !u!114 &11439324
 MonoBehaviour:
   m_ObjectHideFlags: 0

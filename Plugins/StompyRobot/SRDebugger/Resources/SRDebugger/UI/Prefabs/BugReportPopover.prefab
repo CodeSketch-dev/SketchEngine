@@ -429,7 +429,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 13000
+  m_SortingOrder: 31000
   m_TargetDisplay: 0
 --- !u!114 &11491536
 MonoBehaviour:
@@ -485,7 +485,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 2147487743
+    m_Bits: 55
 --- !u!114 &11491530
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -56,7 +56,7 @@ MonoBehaviour:
   _apiKey: 1885f27393d046f5b2bb1a5b180a4c87
   _enableBugReporter: 1
   _disabledTabs: 
-  _profilerAlignment: 2
+  _profilerAlignment: 1
   _optionsAlignment: 3
   _consoleAlignment: 0
   _triggerPosition: 6
