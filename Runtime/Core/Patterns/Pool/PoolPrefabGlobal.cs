@@ -28,6 +28,8 @@ namespace SketchEngine.Patterns.Pool
         static void MonoCallback_EventActiveSceneChanged(Scene cur, Scene next)
         {
             Clean();
+            // Same order as before: global clean first, then every enabled item releases itself.
+            PoolPrefabItem.ReleaseAllEnabled();
         }
 
         public static void Clean()
