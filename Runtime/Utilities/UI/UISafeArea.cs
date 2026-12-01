@@ -1,5 +1,4 @@
-﻿using Sirenix.OdinInspector;
-using UnityEngine;
+﻿using UnityEngine;
 using SketchEngine.Diagnostics;
 
 namespace SketchEngine.Utilities.UI
@@ -15,7 +14,7 @@ namespace SketchEngine.Utilities.UI
     [DisallowMultipleComponent]
     public class UISafeArea : MonoBehaviour
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] bool _conformX = true; // Áp dụng vùng an toàn trên trục X.
         [SerializeField] bool _conformY = true; // Áp dụng vùng an toàn trên trục Y.
 

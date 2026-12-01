@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SketchEngine.UIView
@@ -15,12 +14,10 @@ namespace SketchEngine.UIView
 
         [SerializeField] protected bool _keepEnd = true;
 
-        [HideIf("@_keepEnd")]
         [SerializeField] protected Vector3 _valueEnd;
 
         [SerializeField] protected bool _keepStart = false;
 
-        [HideIf("@_keepStart")]
         [SerializeField] protected Vector3 _valueStart;
 
         /// <summary>Đọc giá trị Vector3 hiện tại của transform (vị trí/góc xoay/tỉ lệ tùy class con).</summary>

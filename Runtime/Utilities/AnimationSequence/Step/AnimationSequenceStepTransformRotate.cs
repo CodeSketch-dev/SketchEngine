@@ -1,12 +1,10 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SketchEngine.Utilities.Animations
 {
     public class AnimationSequenceStepTransformRotate : AnimationSequenceStepTransform
     {
-        [VerticalGroup("Value")]
         [SerializeField] RotateMode _rotateMode = RotateMode.Fast;
 
         public override string displayName => $"{(_isSelf ? "Transform (This)" : _owner)}: DOLocalRotate";

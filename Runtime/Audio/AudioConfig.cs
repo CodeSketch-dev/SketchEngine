@@ -1,5 +1,4 @@
-﻿using Sirenix.OdinInspector;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace SketchEngine.Audio
 {
@@ -9,11 +8,8 @@ namespace SketchEngine.Audio
         [SerializeField] AudioClip _clip;
         [SerializeField] SketchAudioType _type;
         
-        [ShowIf("@_type == SketchAudioType.Sound")]
         [SerializeField] AudioMode _mode = AudioMode.Mode2D;
 
-        [ShowIf("@_mode == AudioMode.Mode3D")]
-        [MinMaxSlider(0f, 200f, ShowFields = true)]
         [SerializeField] Vector2 _earsDistance = new Vector2(1f, 10f);
 
         [Range(0f, 1f)]

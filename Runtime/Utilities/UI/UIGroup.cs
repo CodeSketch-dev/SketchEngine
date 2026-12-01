@@ -1,7 +1,6 @@
 using System;
 using SketchEngine.Mono;
 using PrimeTween;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,7 +13,7 @@ namespace SketchEngine.Utilities.UI
     [RequireComponent(typeof(CanvasGroup))]
     public class UIGroup : MonoCached
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] float _fadeInDuration = 0.3f;
         [SerializeField] Ease _fadeInEase = Ease.OutSine;
         [SerializeField] float _fadeOutDuration = 0.2f;

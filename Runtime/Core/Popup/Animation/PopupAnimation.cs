@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 
@@ -10,7 +9,6 @@ namespace SketchEngine.UIPopup
     {
         public virtual string displayName { get; } = "Popup";
 
-        [MinMaxSlider(0.0f, 1.0f, true)]
         [SerializeField] Vector2 _durationRange = new Vector2(0.0f, 1.0f);
 
         public void Apply(Popup popup, Sequence sequence)

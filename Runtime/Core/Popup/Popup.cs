@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
-using Sirenix.OdinInspector;
 
 using SketchEngine.Audio;
 using SketchEngine.Core.Extensions;
@@ -16,7 +15,7 @@ namespace SketchEngine.UIPopup
     {
         [SerializeField, HideInInspector] CanvasGroup _canvasGroup;
 
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField, Min(0.01f)] float _openDuration = 0.1f;
         [SerializeField, Min(0.01f)] float _closeDuration = 0.1f;
         [SerializeField] bool _ignoreTimeScale;
@@ -25,19 +24,15 @@ namespace SketchEngine.UIPopup
 
         [Space]
 
-        [FoldoutGroup("Animation", Expanded = false)]
-        [ListDrawerSettings(ListElementLabelName = "displayName", AddCopiesLastElement = false)]
-        [SerializeReference] PopupAnimation[] _animations;
+        [Header("Animation")]
+        [SerializeReference, SubclassSelector] PopupAnimation[] _animations;
 
         [Space]
 
-        [FoldoutGroup("Event", Expanded = false)]
+        [Header("Event")]
         [SerializeField] UnityEvent _onOpenStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onOpenEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onCloseStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onCloseEnd;
 
         bool _isOpening;
@@ -242,7 +237,7 @@ namespace SketchEngine.UIPopup
 #endif
         }
 
-        [Button]
+        [ContextMenu("SetupRectTransform")]
         void SetupRectTransform()
         {
             RectTransform rect = GetComponent<RectTransform>();

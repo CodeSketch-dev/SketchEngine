@@ -1,6 +1,5 @@
 ﻿using SketchEngine.Mono;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SketchEngine.Utilities
@@ -14,7 +13,6 @@ namespace SketchEngine.Utilities
         [SerializeField] int _fps = 30;
         [SerializeField] int _loopCount = 0;
 
-        [ShowIf("@_loopCount < 0")]
         [SerializeField] LoopType _loopType;
 
         Sequence _sequence;

@@ -1,7 +1,6 @@
 using System;
 using SketchEngine.Core.Extensions;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SketchEngine.Utilities.CameraSystem
@@ -90,7 +89,7 @@ namespace SketchEngine.Utilities.CameraSystem
         }
 
 #if UNITY_EDITOR
-        [Button]
+        [ContextMenu("SaveThisView")]
         void SaveThisView()
         {
             Plane plane = new Plane(Vector3.up, Vector2.zero);

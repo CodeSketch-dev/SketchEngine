@@ -1,6 +1,5 @@
 using System;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,7 +11,7 @@ namespace SketchEngine.UIPopup
     {
         [SerializeField] Popup _popup;
 
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] float _delay = 0.5f;
         [SerializeField] float _scaleDuration = 0.25f;
         [SerializeField] Ease _ease = Ease.Linear;

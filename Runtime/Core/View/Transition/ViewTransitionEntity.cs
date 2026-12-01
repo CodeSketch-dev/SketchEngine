@@ -1,6 +1,5 @@
 using System;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using SketchEngine.Mono;
 using UnityEngine;
 
@@ -8,15 +7,14 @@ namespace SketchEngine.UIView
 {
     public class ViewTransitionEntity : MonoCached
     {
-        [Title("Config")]
+        [Header("Config")]
         [Range(0.1f, 1f)]
         [SerializeField] float _duration = 1f;
 
-        [CustomValueDrawer("GUIDrawInsertTime")]
+        [Range(0f, 1f)]
         [SerializeField] float _insertTime = 0f;
 
-        [ListDrawerSettings(AddCopiesLastElement = true, ListElementLabelName = "DisplayName")]
-        [SerializeReference] ViewTransition[] _transitions = Array.Empty<ViewTransition>();
+        [SerializeReference, SubclassSelector] ViewTransition[] _transitions = Array.Empty<ViewTransition>();
 
         public void Apply(View view)
         {
@@ -30,13 +28,5 @@ namespace SketchEngine.UIView
                     view.sequence.Join(tween);
             }
         }
-
-#if UNITY_EDITOR
-        float GUIDrawInsertTime(float insertTime, GUIContent label)
-        {
-            return UnityEditor.EditorGUILayout.Slider(label, insertTime, 0f, 1.0f - _duration);
-        }
-
-#endif
     }
 }

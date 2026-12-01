@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SketchEngine.Utilities.Animations
@@ -11,7 +10,7 @@ namespace SketchEngine.Utilities.Animations
         readonly float _alpha = 1.0f;
 
         [SerializeField]
-        [Range(0f, 1f), ShowIf("@_changeStartValue")]
+        [Range(0f, 1f)]
         readonly float _alphaStart = 0.0f;
 
         public override string displayName => $"{(_isSelf ? "CanvasGroup (This)" : _owner)}: DOFade";

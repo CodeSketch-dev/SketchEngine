@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
-using Sirenix.OdinInspector;
 using System.Threading;
 
 using SketchEngine.Mono;
@@ -14,51 +13,38 @@ namespace SketchEngine.UIView
     [RequireComponent(typeof(CanvasGroup))]
     public sealed class View : MonoCached
     {
-        [Title("Config")]
-        [MinValue(0f)]
+        [Header("Config")]
+        [Min(0f)]
         [SerializeField] float _openDuration = 0.1f;
 
-        [MinValue(0f)]
+        [Min(0f)]
         [SerializeField] float _closeDuration = 0.1f;
 
-        [FoldoutGroup("Extra", Expanded = false)]
-        [SerializeReference] ViewExtra[] _extras = Array.Empty<ViewExtra>();
+        [Header("Extra")]
+        [SerializeReference, SubclassSelector] ViewExtra[] _extras = Array.Empty<ViewExtra>();
 
-        [FoldoutGroup("Extra")]
         [SerializeField] bool _hideOnBlock = false;
 
-        [FoldoutGroup("Transition", Expanded = false)]
+        [Header("Transition")]
         [SerializeField] ViewTransitionEntity[] _transitionEntities;
 
-        [FoldoutGroup("Event", Expanded = false)]
+        [Header("Event")]
         [SerializeField] UnityEvent _onOpenStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onOpenEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onCloseStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onCloseEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onShowStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onShowEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onHideStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onHideEnd;
 
-        [FoldoutGroup("Lifecycle")]
-        [LabelText("Destroy On Close")]
+        [Header("Lifecycle")]
         [Tooltip("Nếu bật, sau khi Close xong sẽ Destroy(GameObject)")]
         [SerializeField] bool _destroyOnClose = true;
 
-        [FoldoutGroup("Lifecycle")]
-        [LabelText("Destroy On Hide")]
         [Tooltip("Nếu bật, sau khi Hide xong sẽ Destroy(GameObject)")]
         [SerializeField] bool _destroyOnHide = false;
 
-        [FoldoutGroup("Lifecycle")]
-        [LabelText("Fallback SetInactive On Close")]
         [Tooltip("Nếu KHÔNG destroy khi Close, có set inactive không? (mặc định: không)")]
         [SerializeField] bool _setInactiveOnCloseIfNotDestroy = false;
 
@@ -103,8 +89,7 @@ namespace SketchEngine.UIView
         #endregion
 
         #region Private
-        [FoldoutGroup("Transition")]
-        [Button]
+        [ContextMenu("GetTransitionEntities")]
         void GetTransitionEntities()
         {
             _transitionEntities = GetComponentsInChildren<ViewTransitionEntity>(true);

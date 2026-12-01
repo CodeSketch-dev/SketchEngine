@@ -1,12 +1,10 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SketchEngine.Utilities.Animations
 {
     public class AnimationSequenceStepTransformMove : AnimationSequenceStepTransform
     {
-        [VerticalGroup("Value")]
         [SerializeField] bool _snapping = false;
 
         public override string displayName => $"{(_isSelf ? "Transform (This)" : _owner)}: DOLocalMove";

@@ -1,6 +1,5 @@
 using SketchEngine.Core.Extensions;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +10,6 @@ namespace SketchEngine.Utilities.Animations
         [SerializeField] Color _value = Color.white;
 
         [SerializeField]
-        [ShowIf("@_changeStartValue")]
         Color _valueStart = Color.white;
 
         public override string displayName => $"{(_isSelf ? "Graphic (This)" : _owner)}: DOColor";

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -67,7 +66,7 @@ namespace SketchEngine.Utilities
         Vector3 _mouseRightDragStart;
         public Action<Vector3, Vector3> MouseRightDragFunc;
         public Action<Vector3, Vector3> MouseRightDragUpdateFunc;
-        [FoldoutGroup("Nâng cao"), LabelText("Kéo chuột phải khi đi vào")]
+        [Header("Nâng cao")]
         [Tooltip("Bắt đầu kéo khi con trỏ đi vào nút trong lúc đang giữ chuột phải.")]
         public bool TriggerMouseRightDragOnEnter;
 
@@ -77,45 +76,38 @@ namespace SketchEngine.Utilities
 
         public enum HoverBehaviour
         {
-            [LabelText("Không đổi hình ảnh (callback tùy chỉnh)")] Custom,
-            [LabelText("Đổi màu")] Change_Color,
-            [LabelText("Đổi sprite")] Change_Image,
-            [LabelText("Hiện / ẩn đối tượng")] Change_SetActive,
+            [InspectorName("Không đổi hình ảnh (callback tùy chỉnh)")] Custom,
+            [InspectorName("Đổi màu")] Change_Color,
+            [InspectorName("Đổi sprite")] Change_Image,
+            [InspectorName("Hiện / ẩn đối tượng")] Change_SetActive,
         }
 
-        [BoxGroup("Khi rê chuột"), LabelText("Hiệu ứng")]
+        [Header("Khi rê chuột")]
+        [Tooltip("Hiệu ứng")]
         public HoverBehaviour HoverBehaviourType = HoverBehaviour.Custom;
 
-        [BoxGroup("Khi rê chuột"), LabelText("Màu khi rê vào")]
-        [ShowIf(nameof(HoverBehaviourType), HoverBehaviour.Change_Color)]
+        [Tooltip("Màu khi rê vào")]
         public Color HoverBehaviour_Color_Enter = Color.white;
-        [BoxGroup("Khi rê chuột"), LabelText("Màu khi rời khỏi")]
-        [ShowIf(nameof(HoverBehaviourType), HoverBehaviour.Change_Color)]
+        [Tooltip("Màu khi rời khỏi")]
         public Color HoverBehaviour_Color_Exit = Color.white;
 
-        [BoxGroup("Khi rê chuột"), LabelText("Sprite hiển thị")]
-        [ShowIf("@HoverBehaviourType != HoverBehaviour.Custom")]
         [Tooltip("Để trống sẽ tự lấy SpriteRenderer trên đối tượng này.")]
         public SpriteRenderer HoverBehaviour_Image;
-        [BoxGroup("Khi rê chuột"), LabelText("Sprite khi rời khỏi")]
-        [ShowIf(nameof(HoverBehaviourType), HoverBehaviour.Change_Image)]
+        [Tooltip("Sprite khi rời khỏi")]
         public Sprite HoverBehaviour_Sprite_Exit;
-        [BoxGroup("Khi rê chuột"), LabelText("Sprite khi rê vào")]
-        [ShowIf(nameof(HoverBehaviourType), HoverBehaviour.Change_Image)]
+        [Tooltip("Sprite khi rê vào")]
         public Sprite HoverBehaviour_Sprite_Enter;
 
-        [FoldoutGroup("Nâng cao"), LabelText("Dịch chuyển khi rê chuột")]
+        [Tooltip("Dịch chuyển khi rê chuột")]
         public bool HoverBehaviour_Move;
-        [FoldoutGroup("Nâng cao"), LabelText("Khoảng dịch chuyển"), ShowIf(nameof(HoverBehaviour_Move))]
+        [Tooltip("Khoảng dịch chuyển")]
         public Vector2 HoverBehaviour_Move_Amount;
 
         Vector3 _posExit;
         Vector3 _posEnter;
 
-        [FoldoutGroup("Nâng cao"), LabelText("Thoát hover khi nhấn")]
         [Tooltip("Tắt trạng thái hover và gọi callback rời nút ngay khi nhấn chuột.")]
         public bool TriggerMouseOutFuncOnClick;
-        [FoldoutGroup("Nâng cao"), LabelText("Cho phép nhấn xuyên UI")]
         [Tooltip("Cho nút nhận input ngay cả khi con trỏ nằm trên giao diện UI.")]
         public bool ClickThroughUI;
 
@@ -123,19 +115,18 @@ namespace SketchEngine.Utilities
         // PRESS VISUAL
         // =====================================================
 
-        [BoxGroup("Khi nhấn"), LabelText("Hiệu ứng nhấn")]
+        [Header("Khi nhấn")]
+        [Tooltip("Hiệu ứng nhấn")]
         public bool PressVisual = true;
-        [FoldoutGroup("Nâng cao"), LabelText("Đối tượng tạo hiệu ứng"), ShowIf(nameof(PressVisual))]
         [Tooltip("Để trống để thu nhỏ và dịch chuyển chính đối tượng này.")]
         public Transform PressRoot;
-        [BoxGroup("Khi nhấn"), LabelText("Tỷ lệ thu nhỏ"), ShowIf(nameof(PressVisual))]
         [Tooltip("0.95 nghĩa là thu nhỏ còn 95% kích thước ban đầu khi nhấn.")]
         [Range(0.5f, 1f)] public float PressScale = 0.95f;
-        [FoldoutGroup("Nâng cao"), LabelText("Độ dịch chuyển Y"), ShowIf(nameof(PressVisual))]
+        [Tooltip("Độ dịch chuyển Y")]
         public float PressOffsetY = -0.02f;
-        [FoldoutGroup("Nâng cao"), LabelText("Thời gian nhấn (giây)"), ShowIf(nameof(PressVisual)), Min(0f)]
+        [Tooltip("Thời gian nhấn (giây)"), Min(0f)]
         public float PressDuration = 0.06f;
-        [FoldoutGroup("Nâng cao"), LabelText("Thời gian thả (giây)"), ShowIf(nameof(PressVisual)), Min(0f)]
+        [Tooltip("Thời gian thả (giây)"), Min(0f)]
         public float ReleaseDuration = 0.08f;
 
         Transform _pressT;

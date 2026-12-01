@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,7 +10,7 @@ namespace SketchEngine.Audio
         [Header("References")] 
         [SerializeField, HideInInspector] Button _button;
         
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] AudioConfig _sfxOnClick;
 
         Button Button

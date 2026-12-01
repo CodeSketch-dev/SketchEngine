@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using OdinSerializer;
 using UnityEngine;
 
 using SketchEngine.SO.Editor;

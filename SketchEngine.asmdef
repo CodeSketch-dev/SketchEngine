@@ -11,7 +11,8 @@
         "StompyRobot.SRDebugger",
         "PrimeTween.Runtime",
         "DOTween.Modules",
-        "Vertx.Debugging.Runtime"
+        "Vertx.Debugging.Runtime",
+        "OdinSerializer"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

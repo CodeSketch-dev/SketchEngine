@@ -1,5 +1,4 @@
 ﻿using DG.Tweening;
-using Sirenix.OdinInspector;
 using SketchEngine.Mono;
 using System;
 using UnityEngine;
@@ -36,29 +35,23 @@ namespace SketchEngine.Utilities.Animations
             Pause = 1 << 2,
         }
 
-        [Title("Steps")]
-        [ListDrawerSettings(ShowIndexLabels = false, OnBeginListElementGUI = "BeginDrawListElement", OnEndListElementGUI = "EndDrawListElement", AddCopiesLastElement = true)]
-        [SerializeReference] AnimationSequenceStep[] _steps = new AnimationSequenceStep[0];
+        [Header("Steps")]
+        [SerializeReference, SubclassSelector] AnimationSequenceStep[] _steps = new AnimationSequenceStep[0];
 
-        [Title("Settings")]
+        [Header("Settings")]
         [SerializeField] bool _isAutoKill = true;
 
         [SerializeField] ActionOnEnable _actionOnEnable;
 
         [SerializeField] ActionOnDisable _actionOnDisable;
 
-        [MinValue(-1), HorizontalGroup("Loop")]
+        [Min(-1)]
         [SerializeField] int _loopCount;
 
-        [ShowIf("@_loopCount != 0"), HorizontalGroup("Loop"), LabelWidth(75.0f)]
         [SerializeField] LoopType _loopType;
 
-        [HorizontalGroup("Update")]
-        [InlineButton("@_isIndependentUpdate = true", Label = "Timescale Based", ShowIf = ("@_isIndependentUpdate == false"))]
-        [InlineButton("@_isIndependentUpdate = false", Label = "Independent Update", ShowIf = ("@_isIndependentUpdate == true"))]
         [SerializeField] protected UpdateType _updateType = UpdateType.Normal;
 
-        [HideInInspector]
         [SerializeField] protected bool _isIndependentUpdate = false;
 
         [SerializeField] float _delay;
@@ -138,8 +131,7 @@ namespace SketchEngine.Utilities.Animations
             _sequence.Pause();
         }
 
-        [ButtonGroup(Order = -1, ButtonHeight = 25)]
-        [Button(Name = "", Icon = SdfIconType.PlayFill)]
+        [ContextMenu("Play")]
         public void Play()
         {
 #if UNITY_EDITOR
@@ -180,23 +172,20 @@ namespace SketchEngine.Utilities.Animations
 
 #if UNITY_EDITOR
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipStartFill)]
-        void PlayBackward()
+        [ContextMenu("PlayBackward")]
+        internal void PlayBackward()
         {
             _sequence?.PlayBackwards();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipEndFill)]
-        void PlayFoward()
+        [ContextMenu("PlayFoward")]
+        internal void PlayFoward()
         {
             _sequence?.PlayForward();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.StopFill)]
-        void Stop()
+        [ContextMenu("Stop")]
+        internal void Stop()
         {
             DG.DOTweenEditor.DOTweenEditorPreview.Stop(true);
 
@@ -204,28 +193,16 @@ namespace SketchEngine.Utilities.Animations
             _sequence = null;
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipBackwardFill)]
-        void Rewind()
+        [ContextMenu("Rewind")]
+        internal void Rewind()
         {
             _sequence?.Rewind();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipForwardFill)]
-        void Complete()
+        [ContextMenu("Complete")]
+        internal void Complete()
         {
             _sequence?.Complete();
-        }
-
-        void BeginDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.BeginBox(_steps[index].displayName);
-        }
-
-        void EndDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.EndBox();
         }
 
 #endif

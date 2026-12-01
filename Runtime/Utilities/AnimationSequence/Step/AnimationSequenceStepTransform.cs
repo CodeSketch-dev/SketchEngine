@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SketchEngine.Utilities.Animations
@@ -9,7 +8,6 @@ namespace SketchEngine.Utilities.Animations
         protected Vector3 _value;
 
         [SerializeField]
-        [ShowIf("@_changeStartValue")]
         protected Vector3 _valueStart;
     }
 }

@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,7 +10,7 @@ namespace SketchEngine.Utilities.Animations
         bool _isInserted;
 
         [SerializeField]
-        [Min(0f), ShowIf("@_isInserted")]
+        [Min(0f)]
         float _insertTime;
 
         [SerializeField]

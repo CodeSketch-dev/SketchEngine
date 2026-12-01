@@ -7,12 +7,10 @@ using UnityEngine;
 namespace SketchEngine.Utilities.Animations
 {
     [CustomEditor(typeof(AnimationSequence))]
-    public class AnimationSequenceInspector : Sirenix.OdinInspector.Editor.OdinEditor
+    public class AnimationSequenceInspector : UnityEditor.Editor
     {
-        protected override void OnEnable()
+        void OnEnable()
         {
-            base.OnEnable();
-
             EditorApplication.playModeStateChanged += EditorApplication_PlayModeStateChanged;
 
 #if UNITY_2021_1_OR_NEWER
@@ -22,10 +20,8 @@ namespace SketchEngine.Utilities.Animations
 #endif
         }
 
-        protected override void OnDisable()
+        void OnDisable()
         {
-            base.OnDisable();
-
             EditorApplication.playModeStateChanged -= EditorApplication_PlayModeStateChanged;
 
 #if UNITY_2021_1_OR_NEWER
@@ -35,6 +31,23 @@ namespace SketchEngine.Utilities.Animations
 #endif
 
             DOTweenEditorPreview.Stop(true);
+        }
+
+        public override void OnInspectorGUI()
+        {
+            var sequence = (AnimationSequence)target;
+
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Play", GUILayout.Height(25))) sequence.Play();
+                if (GUILayout.Button("Backward", GUILayout.Height(25))) sequence.PlayBackward();
+                if (GUILayout.Button("Forward", GUILayout.Height(25))) sequence.PlayFoward();
+                if (GUILayout.Button("Stop", GUILayout.Height(25))) sequence.Stop();
+                if (GUILayout.Button("Rewind", GUILayout.Height(25))) sequence.Rewind();
+                if (GUILayout.Button("Complete", GUILayout.Height(25))) sequence.Complete();
+            }
+
+            DrawDefaultInspector();
         }
 
         void EditorApplication_PlayModeStateChanged(PlayModeStateChange stateChanged)

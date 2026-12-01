@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 using SketchEngine.SO;
@@ -7,7 +6,7 @@ namespace SketchEngine.Core
 {
     public class SketchEngineFactory : ScriptableObjectSingleton<SketchEngineFactory>
     {
-        [Title("Prefabs")]
+        [Header("Prefabs")]
         [SerializeField] GameObject _UINotificationText;
         [SerializeField] GameObject _popupDebug;
         [SerializeField] GameObject _internetPopup;

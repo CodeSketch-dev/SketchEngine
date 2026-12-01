@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System;
 using SketchEngine.Core.UI;
 using SketchEngine.Diagnostics;
@@ -9,7 +8,7 @@ namespace SketchEngine.UIView
 {
     public class ViewButtonOpen : UIButtonBase
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] protected AssetReferenceGameObject _view;
 
         public event Action<View> eventViewOpened;

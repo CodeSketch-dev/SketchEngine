@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System;
 using SketchEngine.Core.UI;
 using UnityEngine;
@@ -7,7 +6,7 @@ namespace SketchEngine.UIPopup
 {
     public class PopupButtonOpen : UIButtonBase
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] GameObject _popup;
 
         public event Action<Popup> eventSpawnPopup;

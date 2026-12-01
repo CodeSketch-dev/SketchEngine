@@ -1,5 +1,4 @@
 using System;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using TMPro;
 
@@ -24,7 +23,6 @@ namespace SketchEngine.Notifications
         [SerializeField] float _fadeInDuration = 0.35f;
         [SerializeField] float _scaleDuration = 0.25f;
         [SerializeField] Ease _scaleEase = Ease.Linear;
-        [MinMaxSlider(0f, 1f, ShowFields = true)]
         [SerializeField] Vector2 _anchorY = new Vector2(0.7f, 0.75f);
         [SerializeField] float _moveDuration = 0.4f;
         [SerializeField] Ease _moveEase = Ease.Linear;
