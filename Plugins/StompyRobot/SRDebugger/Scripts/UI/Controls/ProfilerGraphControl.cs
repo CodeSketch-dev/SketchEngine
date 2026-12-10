@@ -105,8 +105,8 @@ namespace SRDebugger.UI.Controls
 #if LEGACY_UI
         protected override void OnFillVBO(List<UIVertex> vbo)
 #else
-        [System.ObsoleteAttribute]
-        protected override void OnPopulateMesh(Mesh m)
+        // The Mesh overload of Graphic.OnPopulateMesh was removed in UGUI 2.7.0 (Unity 6.7); VertexHelper exists on every supported version.
+        protected override void OnPopulateMesh(VertexHelper vh)
 #endif
         {
 #if LEGACY_UI
@@ -230,10 +230,15 @@ namespace SRDebugger.UI.Controls
 
 #if !LEGACY_UI
 
-            m.Clear();
-            m.SetVertices(_meshVertices);
-            m.SetColors(_meshVertexColors);
-            m.SetTriangles(_meshTriangles, 0);
+            vh.Clear();
+            for (var i = 0; i < _meshVertices.Count; i++)
+            {
+                vh.AddVert(_meshVertices[i], _meshVertexColors[i], Vector2.zero);
+            }
+            for (var i = 0; i + 2 < _meshTriangles.Count; i += 3)
+            {
+                vh.AddTriangle(_meshTriangles[i], _meshTriangles[i + 1], _meshTriangles[i + 2]);
+            }
 
 #endif
         }
