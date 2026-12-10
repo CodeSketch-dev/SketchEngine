@@ -6,6 +6,16 @@ using UnityEngine;
 
 namespace SketchEngine.Editor.Scriptable
 {
+#if UNITY_6000_4_OR_NEWER
+    // Unity 6.4+: EndNameEditAction (int id) became AssetCreationEndAction (EntityId).
+    internal class EndNameEdit : AssetCreationEndAction
+    {
+        public override void Action(EntityId entityId, string pathName, string resourceFile)
+        {
+            AssetDatabase.CreateAsset(EditorUtility.EntityIdToObject(entityId), AssetDatabase.GenerateUniqueAssetPath(pathName));
+        }
+    }
+#else
     internal class EndNameEdit : EndNameEditAction
     {
         public override void Action(int instanceId, string pathName, string resourceFile)
@@ -13,6 +23,7 @@ namespace SketchEngine.Editor.Scriptable
             AssetDatabase.CreateAsset(EditorUtility.InstanceIDToObject(instanceId), AssetDatabase.GenerateUniqueAssetPath(pathName));
         }
     }
+#endif
 
     /// <summary>
     /// Cửa sổ hiển thị các ScriptableObject tìm được.
@@ -87,7 +98,11 @@ namespace SketchEngine.Editor.Scriptable
                 {
                     var asset = CreateInstance(_types[i]);
                     ProjectWindowUtil.StartNameEditingIfProjectWindowExists(
+#if UNITY_6000_3_OR_NEWER
+                        asset.GetEntityId(),
+#else
                         asset.GetInstanceID(),
+#endif
                         CreateInstance<EndNameEdit>(),
                         GetAssetFileName(_types[i]),
                         AssetPreview.GetMiniThumbnail(asset),

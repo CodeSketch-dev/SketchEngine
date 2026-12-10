@@ -25,7 +25,7 @@ namespace SketchEngine.Optimize
                     continue;
                 }
 
-                int id = col.GetInstanceID();
+                int id = col.GetHashCode();
                 cachedIds[i] = id;
                 OptCollisionMap.Add(id, owner);
             }
@@ -49,7 +49,7 @@ namespace SketchEngine.Optimize
         internal static bool TryGetSlot(Collider collider, out OptSlot slot)
         {
             slot = null;
-            return collider != null && OptCollisionMap.TryGet(collider.GetInstanceID(), out slot);
+            return collider != null && OptCollisionMap.TryGet(collider.GetHashCode(), out slot);
         }
 
         // Dùng cho Physics.OverlapXxx / Raycast: lấy script kiểu T gắn trên collider mà không GetComponent.

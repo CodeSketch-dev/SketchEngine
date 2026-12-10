@@ -58,13 +58,23 @@
             }
         }
 
+        // UGUI 2.7.0 (Unity 6.7) added totalMax to SetLayoutInputForAxis and dropped the 4-argument overload.
+        private void SetInput(float totalMin, float totalPreferred, float totalFlexible, int axis)
+        {
+#if SRF_UGUI_MAX_SIZE
+            SetLayoutInputForAxis(totalMin, -1f, totalPreferred, totalFlexible, axis);
+#else
+            SetLayoutInputForAxis(totalMin, totalPreferred, totalFlexible, axis);
+#endif
+        }
+
         public override void CalculateLayoutInputHorizontal()
         {
             base.CalculateLayoutInputHorizontal();
 
             var minWidth = GetGreatestMinimumChildWidth() + padding.left + padding.right;
 
-            SetLayoutInputForAxis(minWidth, -1, -1, 0);
+            SetInput(minWidth, -1, -1, 0);
         }
 
         public override void SetLayoutHorizontal()
@@ -173,7 +183,7 @@
             {
                 if (axis == 1)
                 {
-                    SetLayoutInputForAxis(yOffset, yOffset, -1, axis);
+                    SetInput(yOffset, yOffset, -1, axis);
                 }
             }
 

@@ -1,3 +1,10 @@
 ﻿{
-	"name": "StompyRobot.SRF"
+	"name": "StompyRobot.SRF",
+	"versionDefines": [
+		{
+			"name": "com.unity.ugui",
+			"expression": "2.7.0",
+			"define": "SRF_UGUI_MAX_SIZE"
+		}
+	]
 }
