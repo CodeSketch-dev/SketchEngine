@@ -85,6 +85,17 @@
             }
         }
 
+        // ILayoutElement gained maxWidth/maxHeight in newer UGUI (Unity 6.7). Plain members: older versions simply ignore them, so no #if is needed.
+        public float maxWidth
+        {
+            get { return -1f; }
+        }
+
+        public float maxHeight
+        {
+            get { return -1f; }
+        }
+
         public int layoutPriority
         {
             get { return 0; }
